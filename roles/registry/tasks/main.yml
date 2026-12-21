@@ -125,6 +125,12 @@
       REGISTRY_AUTH_HTPASSWD_PATH: "/auth/htpasswd"
       REGISTRY_AUTH_HTPASSWD_REALM: "Registry realm"
     state: quadlet
+    # Make sure the registry service starts on boot and stays up
+    restart_policy: on-failure
+    quadlet_options:
+      - |
+        [Install]
+        WantedBy=default.target
   notify:
     - Run systemctl daemon-reload
     - Restart registry service
